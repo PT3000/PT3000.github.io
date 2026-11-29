@@ -1,0 +1,175 @@
+/*
+ * Styles for the post tables on the 알고리즘 tab (_includes/algorithm-posts.html).
+ * Colors come from the Chirpy theme's CSS variables, so light and dark mode both follow the theme.
+ */
+
+.algo-list {
+  margin: 0.75rem 0 2.5rem;
+}
+
+/* Tag filter buttons above each table */
+
+.algo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.algo-filters[hidden] {
+  display: none;
+}
+
+.algo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--tag-border, #dee2e6);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted-color, #757575);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.algo-chip:hover {
+  background: var(--tag-hover, #dee2e6);
+  color: var(--text-color, #34343c);
+}
+
+.algo-chip:focus-visible,
+.algo-tag:focus-visible {
+  outline: 2px solid var(--link-color, #0056b2);
+  outline-offset: 2px;
+}
+
+.algo-chip.is-active {
+  border-color: var(--text-color, #34343c);
+  background: var(--text-color, #34343c);
+  color: var(--main-bg, #ffffff);
+}
+
+.algo-count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Table */
+
+.content .table-wrapper > table.algo-table {
+  width: 100%;
+  min-width: 100%;
+}
+
+.content .table-wrapper > table.algo-table thead {
+  border-bottom: 1px solid var(--tb-border-color, #eaeaea);
+}
+
+.content .table-wrapper > table.algo-table thead th {
+  padding: 0.45rem 0.75rem;
+  color: var(--text-muted-color, #757575);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* The theme stripes rows by position, which breaks once rows are filtered out. */
+.content .table-wrapper > table.algo-table tbody tr {
+  border-bottom: 1px solid var(--tb-border-color, #eaeaea);
+  background-color: transparent;
+}
+
+.content .table-wrapper > table.algo-table tbody tr:hover {
+  background-color: var(--tb-odd-bg, #fbfcfd);
+}
+
+.content .table-wrapper > table.algo-table tbody tr[hidden] {
+  display: none;
+}
+
+.content .table-wrapper > table.algo-table tbody td {
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.content .table-wrapper > table.algo-table td.algo-title {
+  white-space: normal;
+}
+
+.content .algo-list a.algo-link {
+  border-bottom: none;
+  color: var(--text-color, #34343c);
+}
+
+.content .algo-list a.algo-link:hover {
+  border-bottom: none;
+  color: var(--link-color, #0056b2) !important;
+}
+
+.content .table-wrapper > table.algo-table td.algo-tags {
+  white-space: normal;
+}
+
+.algo-tag {
+  display: inline-block;
+  margin: 0.1rem 0.3rem 0.1rem 0;
+  padding: 0 0.5rem;
+  border: 1px solid var(--btn-border-color, #e9ecef);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-muted-color, #757575);
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.algo-tag:hover {
+  background: var(--tag-hover, #dee2e6);
+  color: var(--text-color, #34343c);
+}
+
+.algo-tag.is-active {
+  border-color: var(--text-muted-color, #757575);
+  color: var(--text-color, #34343c);
+}
+
+.content .table-wrapper > table.algo-table .algo-date {
+  width: 1%;
+  color: var(--text-muted-color, #757575);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* On narrow screens the date column is dropped so titles keep their room. */
+@media (max-width: 575.98px) {
+  .content .table-wrapper > table.algo-table .algo-date {
+    display: none;
+  }
+
+  .content .table-wrapper > table.algo-table thead th,
+  .content .table-wrapper > table.algo-table tbody td {
+    padding-right: 0.4rem;
+    padding-left: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .algo-chip,
+  .algo-tag {
+    transition: none;
+  }
+}
