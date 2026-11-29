@@ -1,0 +1,46 @@
+{%- comment -%}
+  Renders the posts of one algorithm category as a table, newest first, with a row of
+  tag buttons above it that filter the rows (see assets/js/algorithm-list.js).
+
+  Parameters:
+    category - second-level category name, e.g. "백준"
+    empty    - text shown when the category has no posts
+{%- endcomment -%}
+{%- assign section_posts = site.categories[include.category] -%}
+{%- if section_posts and section_posts.size > 0 -%}
+{%- assign tag_names = section_posts | map: "tags" | join: "|" | split: "|" | uniq | sort -%}
+{%- assign untagged = section_posts | where_exp: "post", "post.tags.size == 0" -%}
+<div class="algo-list" data-algo-list>
+{%- if untagged.size < section_posts.size %}
+<div class="algo-filters" role="group" aria-label="{{ include.category | escape }} 태그 필터" hidden>
+<button type="button" class="algo-chip is-active" data-algo-tag="" aria-pressed="true">전체<span class="algo-count">{{ section_posts.size }}</span></button>
+{%- for tag in tag_names -%}
+{%- if tag == "" -%}{%- continue -%}{%- endif -%}
+{%- assign tagged = section_posts | where_exp: "post", "post.tags contains tag" %}
+<button type="button" class="algo-chip" data-algo-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}<span class="algo-count">{{ tagged.size }}</span></button>
+{%- endfor %}
+</div>
+{%- endif %}
+<table class="algo-table">
+<thead>
+<tr><th scope="col">문제</th><th scope="col">태그</th><th scope="col" class="algo-date">날짜</th></tr>
+</thead>
+<tbody>
+{%- for post in section_posts %}
+<tr data-algo-tags="{{ post.tags | join: '|' | escape }}">
+<td class="algo-title"><a class="algo-link" href="{{ post.url | relative_url }}">{{ post.title | split: "] " | last | escape }}</a></td>
+<td class="algo-tags">
+{%- for tag in post.tags -%}
+<button type="button" class="algo-tag" data-algo-tag="{{ tag | escape }}">{{ tag | escape }}</button>
+{%- endfor -%}
+</td>
+<td class="algo-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time></td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</div>
+{%- else %}
+
+{{ include.empty }}
+{%- endif %}
