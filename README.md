@@ -55,6 +55,13 @@ tags: [블로그]
 카테고리 이름은 대소문자와 띄어쓰기까지 정확히 일치해야 합니다.
 목록 페이지는 `_tabs/abc-project.md`에서 관리합니다.
 
+## 논문 리뷰
+
+왼쪽 메뉴의 [논문 리뷰](https://pt3000.github.io/paper-review/)에서 논문 정리 글을 모아 볼 수 있습니다.
+글의 front matter에 `categories: [논문 리뷰]`를 지정하면 목록에 자동으로 표시됩니다.
+카테고리 이름은 띄어쓰기까지 정확히 일치해야 합니다.
+목록 페이지는 `_tabs/paper-review.md`에서 관리합니다.
+
 ## 메뉴 탭 추가
 
 `_tabs/`에 새 탭을 만들면 `_data/locales/ko-KR.yml`의 `tabs`에도 제목을 등록해야 합니다.
