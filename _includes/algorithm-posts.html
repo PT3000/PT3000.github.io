@@ -1,10 +1,11 @@
 {%- comment -%}
-  Renders the posts of one algorithm category as a table, newest first, with a row of
+  Renders the posts of one category as a table, newest first, with a row of
   tag buttons above it that filter the rows (see assets/js/algorithm-list.js).
 
   Parameters:
     category - second-level category name, e.g. "백준"
     empty    - text shown when the category has no posts
+    label    - heading of the title column (default "문제")
 {%- endcomment -%}
 {%- assign section_posts = site.categories[include.category] -%}
 {%- if section_posts and section_posts.size > 0 -%}
@@ -23,7 +24,7 @@
 {%- endif %}
 <table class="algo-table">
 <thead>
-<tr><th scope="col">문제</th><th scope="col">태그</th><th scope="col" class="algo-date">날짜</th></tr>
+<tr><th scope="col">{{ include.label | default: "문제" | escape }}</th><th scope="col">태그</th><th scope="col" class="algo-date">날짜</th></tr>
 </thead>
 <tbody>
 {%- for post in section_posts %}

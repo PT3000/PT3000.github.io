@@ -1,5 +1,5 @@
 /*
- * Styles for the post tables on the 알고리즘 tab (_includes/algorithm-posts.html).
+ * Styles for the post tables on the 알고리즘 and 논문 리뷰 tabs (_includes/algorithm-posts.html).
  * The ABC 프로젝트 tab (_tabs/abc-project.md) uses the same table without the tag parts.
  * Colors come from the Chirpy theme's CSS variables, so light and dark mode both follow the theme.
  */
