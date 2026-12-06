@@ -1,10 +1,8 @@
 ---
-title: "A Large-scale Measurement of In-Page Prompt Injections Against LLM Web Agents"
+title: "논문 리뷰 : A Large-scale Measurement of In-Page Prompt Injections Against LLM Web Agents[ACM CCS 2026]"
 date: 2026-11-27 21:37:05 +0900
 categories: [논문 리뷰]
 ---
-
-# 논문 리뷰 : A Large-scale Measurement of In-Page Prompt Injections Against LLM Web Agents\[ACM CCS 2026\]
 
 해당 논문은 실제 공개 웹 환경에서 LLM 웹 페이전트를 노리는 이 얼마나 널리, 어떤 목적으로, 어떤 방식으로 배포되고 있으며 실제로 얼마나 효과적인지를 최초로 웹 규모(Web-scale)로 실증 측정한 연구다.
 
